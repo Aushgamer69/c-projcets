@@ -1,3 +1,11 @@
+// # Rock, Paper, Scissors (C++)
+
+// A simple console-based Rock, Paper, Scissors game written in C++ to practice loops, conditionals, random number generation, and basic score tracking.
+
+// ## Features
+// - Play multiple rounds against a randomized computer choice
+// - Tracks wins, losses, and ties across rounds
+// - Simple terminal input and output
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
