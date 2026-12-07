@@ -1,7 +1,20 @@
-// i am macking qiaz game today using  c++ 
-// let see in much time or day i can macke it 
-// made it some progress 
-// it id done Started on 25th completed on 27th 
+// # Console Geography Quiz Game (C++)
+
+// A command-line quiz application built in C++ that tests basic knowledge of country and Indian state capitals.
+
+// ## Timeline
+// - **Started:** 25th
+// - **Completed:** 27th
+
+// ## Features
+// - Six capital-city questions covering countries and Indian states.
+// - Immediate right or wrong feedback after each user response.
+// - Built using standard C++ libraries (`<iostream>` and `<string>`).
+
+// ## How to Run
+// 1. Compile the source file using a C++ compiler:
+//    ```bash
+//    g++ main.cpp -o quiz
 #include<iostream>
 #include<string>
 #include<vector>
