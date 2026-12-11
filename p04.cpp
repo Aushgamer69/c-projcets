@@ -1,3 +1,17 @@
+// # Dungeon and Dragon (Console Game)
+
+// A simple turn-based console combat game built in C++ where a knight faces off against a dragon.
+
+// ## Features
+// - **Turn-Based Combat Loop:** Runs using a `while` loop and `switch` statements to handle each round cleanly.
+// - **Player Actions:** Choose between a reliable light attack, a high-damage heavy attack with an 80% hit chance, drinking a healing potion (limited to 6), or fleeing the battle.
+// - **Randomized Enemy AI:** The dragon randomly alternates between claw and fire attacks with varying damage ranges each turn.
+// - **Win/Loss Detection:** Tracks both fighters' HP in real time and ends the match when either side's health drops to zero.
+
+// ## Concepts Practiced
+// - Control flow (`while`, `switch`, `if-else`)
+// - Random number generation (`rand()` and `srand(time(0))`)
+// - Basic console input/output (`cin` and `cout`)
 // dungeon and dragon
 #include <iostream>
 #include <cstdlib>
