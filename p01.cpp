@@ -19,24 +19,37 @@ int main()
     int wins = 0;
     int losses = 0;
     int ties = 0;
-    int uesr;
-    char playagsin = 'y';
+    int user;
+    char play_again = 'y';
 
-    while (playagsin == 'y')
+    while (play_again == 'y')
     {
-        cout << "pick rock peper Scissors ";
+        cout << "pick 1.rock 2.paper 3.Scissors  ";
 
         int computerchoice = rand() % 3 + 1;
 
-        cin >> uesr;
+        cin >> user;
+        if (cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << " ==you put invalid choice== "<<endl; 
+            continue;
+        }
+        if (user < 1 || user > 3)
+        {
+            cout << "Invalid choice. Please pick 1, 2, or 3.\n";
+            continue;
+        }
+
         cout << "computer chose : ";
-        if (computerchoice = 1)
+        if (computerchoice == 1)
         {
             cout << " rock ";
         }
-        else if (computerchoice = 2)
+        else if (computerchoice == 2)
         {
-            cout << " peper  ";
+            cout << " paper ";
         }
         else
         {
@@ -44,16 +57,14 @@ int main()
         }
         cout << endl;
 
-        cout << computerchoice << endl;
-
-        if (uesr == computerchoice)
+        if (user == computerchoice)
         {
             cout << "it tie \n ";
             ties++;
         }
-        else if ((uesr == 1 && computerchoice == 3) ||
-                 (uesr == 2 && computerchoice == 1) ||
-                 (uesr == 3 && computerchoice == 2))
+        else if ((user == 1 && computerchoice == 3) ||
+                 (user == 2 && computerchoice == 1) ||
+                 (user == 3 && computerchoice == 2))
         {
             cout << "you win \n";
             wins++;
@@ -63,9 +74,10 @@ int main()
             cout << "you lose\n";
             losses++;
         }
-        cout << wins << " " << " " << losses << " " << ties << endl;
-        cin >> playagsin;
-    };
+        cout << " wins " <<  wins  <<  " losses "  <<  losses  << " ties "  <<  ties << endl;
+        cout << " continue playing (y) or (n) for exit "<<endl;
+        cin >> play_again;
+    }
 
     return 0;
 }
