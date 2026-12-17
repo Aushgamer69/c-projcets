@@ -1,13 +1,14 @@
-//PolyLedger: Multi-Account Banking Engine\n
+// PolyLedger: Multi-Account Banking Engine\n
 //(Highlights your use of polymorphism and ledger tracking)
 
-//VaultCore Console Banking Suite
+// VaultCore Console Banking Suite
 
 #include <iostream>
 #include <string>
 #include <vector>
 #include <memory>
 #include <ctime>
+#include <limits>
 using namespace std;
 
 class transaction
@@ -111,6 +112,12 @@ int main()
     cout << " 2. Raj (currnt) " << endl;
     cout << " Enter your choice  " << endl;
     cin >> activeAccount;
+    if (cin.fail())
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << " ==Invalid choice== " << endl;
+    }
 
     activeAccount--;
 
@@ -133,6 +140,19 @@ int main()
         cout << " 4 View transaction history " << endl;
         cout << " 5 Exit " << endl;
         cin >> choice;
+        if (cin.fail())
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << " ==Invalid choice== " << endl;
+            continue;
+        }
+        if (choice < 1 || choice > 5)
+        {
+            cout << "Invalid choice. Please pick 1 through 5\n";
+            continue;
+        }
+
         if (choice == 1)
         {
             manager.accounts[activeAccount]->displayinfo();
@@ -142,13 +162,27 @@ int main()
             double depositAmount;
             cout << "Enter the amount to deposit" << endl;
             cin >> depositAmount;
+            if (cin.fail())
+            {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << " ==Invalid choice== " << endl;
+                continue;
+            }
             manager.accounts[activeAccount]->deposit(depositAmount);
-                }
+        }
         else if (choice == 3)
         {
             double withdrawAmount;
             cout << "Enter amount to withdraw " << endl;
             cin >> withdrawAmount;
+            if (cin.fail())
+            {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << " ==Invalid choice== " << endl;
+                continue;
+            }
             manager.accounts[activeAccount]->withdrawal(withdrawAmount);
         }
         else if (choice == 4)
