@@ -37,13 +37,20 @@ protected:
     vector<transaction> history;
 
 public:
+    virtual ~account() = default;
     account(string accNum, string name, double initiabalance)
         : accountNumber(accNum), accountHolderName(name), balance(initiabalance) {}
     virtual void withdrawal(double amount)
     {
+        if (amount <= 0)
+        {
+            cout << " put  sufficient amount", "/n";
+            return;
+        }
         if (amount <= balance)
         {
             balance -= amount;
+
             time_t now = time(0);
             string dt = ctime(&now);
             history.push_back(transaction(history.size() + 1, dt, amount, "withdrawal"));
@@ -55,7 +62,13 @@ public:
     }
     virtual void deposit(double amount)
     {
+        if (amount <= 0)
+        {
+            cout << " put  sufficient amount", "/n";
+            return;
+        }
         balance += amount;
+
         time_t now = time(0);
         string dt = ctime(&now);
         history.push_back(transaction(history.size() + 1, dt, amount, "deposit"));
@@ -102,30 +115,32 @@ int main()
 {
     int choice = 0;
     int activeAccount = 0;
+    int selectedAccount = 0;
 
     LedgerManager manager;
     manager.accounts.push_back(make_unique<savingAccount>("Sa101", "Ayush", 50000.50));
     manager.accounts.push_back(make_unique<CurrentAccount>("Ed123", "raj", 35400.50));
-
-    cout << "== Select Account === " << endl;
-    cout << " 1. Ayush (Saving) " << endl;
-    cout << " 2. Raj (currnt) " << endl;
-    cout << " Enter your choice  " << endl;
-    cin >> activeAccount;
-    if (cin.fail())
+    while (true)
     {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << " ==Invalid choice== " << endl;
-    }
 
-    activeAccount--;
-
-    if (activeAccount < 0 || activeAccount >= manager.accounts.size())
-    {
-        cout << " invalid account indax Defauting to 0 \n " << endl;
-        activeAccount = 0;
+        cout << "== Select Account === " << endl;
+        cout << " 1. Ayush (Saving) " << endl;
+        cout << " 2. Raj (currnt) " << endl;
+        cout << " Enter your choice  " << endl;
+        cin >> selectedAccount;
+        if (cin.fail())
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << " ==Invalid choice== " << endl;
+            continue;
+        }
+        if (selectedAccount < 1 || selectedAccount > static_cast<int>(manager.accounts.size()))
+        {
+            cout << "==Invalid account== \n ";
+        }
     }
+    activeAccount = selectedAccount - 1;
 
     cout << "\nYou selected:\n";
     manager.accounts[activeAccount]->displayinfo();
@@ -187,7 +202,7 @@ int main()
         }
         else if (choice == 4)
         {
-            manager.accounts[activeAccount]->printTransactionHistory();
+            manager.accounts[activeAccount]->printTransactionHistory(), '\n';
         }
 
         else if (choice == 5)
