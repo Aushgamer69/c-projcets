@@ -1,7 +1,41 @@
-// PolyLedger: Multi-Account Banking Engine\n
-//(Highlights your use of polymorphism and ledger tracking)
+//Name of this project is VaultCore
+// # PolyLedger: Console Banking Engine
 
-// VaultCore Console Banking Suite
+// A C++ console program that manages multiple bank accounts using object-oriented design.
+
+// ## Features
+
+// - Choose between multiple accounts (Savings and Current) at startup
+// - Check balance, deposit money and withdraw money
+// - View the transaction history of the selected account
+// - Each transaction records an ID, timestamp, amount and type (deposit or withdrawal)
+// - Input validation: rejects letters, out-of-range menu choices, negative amounts, and withdrawals larger than the balance
+
+// ## C++ Concepts Used
+
+// - **Inheritance:** `savingAccount` and `CurrentAccount` inherit from an abstract `account` base class
+// - **Abstract class and virtual functions:** `displayinfo()` is pure virtual, and each account type implements its own version
+// - **Virtual destructor:** ensures child objects are cleaned up correctly
+// - **Smart pointers:** `vector<unique_ptr<account>>` stores accounts with automatic memory management
+// - **STL containers:** `vector` for accounts and transaction history
+// - **Encapsulation:** data is `protected` and accessed through member functions
+// - **Input handling:** `cin.fail()`, `cin.clear()` and `cin.ignore()` for safe user input
+// - **Time handling:** `<ctime>` for transaction timestamps
+
+// ## How to Run
+
+// ```bash
+// g++ -std=c++17 p07.cpp -o polyledger
+// ./polyledger
+// ```
+
+// On Windows, run `polyledger.exe` instead.
+
+// ## Known Limitations and Future Improvements
+
+// - Accounts are hardcoded and data is not saved between runs
+// - Both account types currently behave the same apart from their label
+// - Planned: overdraft limit for Current accounts, minimum balance for Savings, transfers between accounts, account creation from the menu, and file storageultCore Console Banking Suite
 
 #include <iostream>
 #include <string>
@@ -38,13 +72,13 @@ protected:
 
 public:
     virtual ~account() = default;
-    account(string accNum, string name, double initiabalance)
-        : accountNumber(accNum), accountHolderName(name), balance(initiabalance) {}
+    account(string accNum, string name, double initialBalance)
+        : balance(initialBalance), accountNumber(accNum), accountHolderName(name) {}
     virtual void withdrawal(double amount)
     {
         if (amount <= 0)
         {
-            cout << " put  sufficient amount", "/n";
+            cout << "Please enter a valid amount.\n";
             return;
         }
         if (amount <= balance)
@@ -53,24 +87,33 @@ public:
 
             time_t now = time(0);
             string dt = ctime(&now);
+            if (!dt.empty() && dt.back() == '\n')
+            {
+                dt.pop_back();
+            }
+
             history.push_back(transaction(history.size() + 1, dt, amount, "withdrawal"));
         }
         else
         {
-            cout << " insufficient  amount " << endl;
+            cout << "Insufficient amount." << endl;
         }
     }
     virtual void deposit(double amount)
     {
         if (amount <= 0)
         {
-            cout << " put  sufficient amount", "/n";
+            cout << "Please enter a valid amount.\n";
             return;
         }
         balance += amount;
 
         time_t now = time(0);
         string dt = ctime(&now);
+        if (!dt.empty() && dt.back() == '\n')
+        {
+            dt.pop_back();
+        }
         history.push_back(transaction(history.size() + 1, dt, amount, "deposit"));
     };
 
@@ -79,10 +122,10 @@ public:
     {
         for (const auto &t : history)
         {
-            cout << "Id: " << t.getid()
-                 << "| Time " << t.getTimestamp()
-                 << "| Amount:  " << t.getAmount()
-                 << "| Type " << t.getType() << endl;
+            cout << "ID: " << t.getid()
+                 << " | Time: " << t.getTimestamp()
+                 << " | Amount: " << t.getAmount()
+                 << " | Type: " << t.getType() << endl;
         }
     }
 };
@@ -90,19 +133,19 @@ public:
 class savingAccount : public account
 {
 public:
-    savingAccount(string accNum, string name, double initiabalance)
-        : account(accNum, name, initiabalance) {}
+    savingAccount(string accNum, string name, double initialBalance)
+        : account(accNum, name, initialBalance) {}
     void displayinfo() const override { cout << "[Savings Account] "
-                                             << accountNumber << "| Hoder: " << accountHolderName << "| Balance " << balance << "\n"; }
+                                             << accountNumber << " | Holder: " << accountHolderName << " | Balance: " << balance << "\n"; }
 };
 
 class CurrentAccount : public account
 {
 public:
-    CurrentAccount(string accNum, string name, double initiabalance)
-        : account(accNum, name, initiabalance) {}
+    CurrentAccount(string accNum, string name, double initialBalance)
+        : account(accNum, name, initialBalance) {}
     void displayinfo() const override { cout << "[Current Account] "
-                                             << accountNumber << "| Hoder: " << accountHolderName << "| Balance " << balance << "\n"; }
+                                             << accountNumber << " | Holder: " << accountHolderName << " | Balance: " << balance << "\n"; }
 };
 
 class LedgerManager
@@ -123,10 +166,10 @@ int main()
     while (true)
     {
 
-        cout << "== Select Account === " << endl;
-        cout << " 1. Ayush (Saving) " << endl;
-        cout << " 2. Raj (currnt) " << endl;
-        cout << " Enter your choice  " << endl;
+        cout << "== Select Account == " << endl;
+        cout << " 1. Ayush (Savings) " << endl;
+        cout << " 2. Raj (Current) " << endl;
+        cout << "Enter your choice: " << endl;
         cin >> selectedAccount;
         if (cin.fail())
         {
@@ -138,7 +181,9 @@ int main()
         if (selectedAccount < 1 || selectedAccount > static_cast<int>(manager.accounts.size()))
         {
             cout << "==Invalid account== \n ";
+            continue;
         }
+        break;
     }
     activeAccount = selectedAccount - 1;
 
@@ -149,10 +194,10 @@ int main()
     manager.accounts[activeAccount]->printTransactionHistory();
     while (choice != 5)
     {
-        cout << " 1 check balance " << endl;
-        cout << " 2 deposit money " << endl;
-        cout << " 3 withdraw money " << endl;
-        cout << " 4 View transaction history " << endl;
+        cout << " 1. Check balance " << endl;
+        cout << " 2. Deposit money " << endl;
+        cout << " 3. Withdraw money " << endl;
+        cout << " 4. View transaction history " << endl;
         cout << " 5 Exit " << endl;
         cin >> choice;
         if (cin.fail())
@@ -202,16 +247,13 @@ int main()
         }
         else if (choice == 4)
         {
-            manager.accounts[activeAccount]->printTransactionHistory(), '\n';
+            manager.accounts[activeAccount]->printTransactionHistory();
         }
 
         else if (choice == 5)
         {
+            cout << "== Goodbye ==\n";
             return 0;
-        }
-        else
-        {
-            cout << " insufficient  amount " << endl;
         }
     }
 
