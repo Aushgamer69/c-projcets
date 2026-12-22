@@ -58,7 +58,7 @@ void item::displayitem()
 
 int main()
 {
-    
+
     bool keppbuying = true;
     char again;
     int uesr_input;
@@ -72,11 +72,16 @@ int main()
     stocks.push_back(item("Dairy Milk", 25, 1));
     stocks.push_back(item("KitKat", 30, 6));
 
-    for (int i = 0; i < stocks.size(); i++)
+    while (keppbuying == true)
     {
-        cout << i + 1 << ". " << endl;
-        stocks[i].displayitem();
+        for (int i = 0; i < stocks.size(); i++)
+        {
+            cout << i + 1 << ". " << endl;
+            stocks[i].displayitem();
+        }
+        return 0;
     }
+
     cout << " ==select item== " << endl;
     cin >> uesr_input;
     if (cin.fail())
@@ -105,8 +110,12 @@ int main()
         cout << "invalid item selection or out of stock" << endl;
     }
 
-    cout << "== Do you want to buy something else? (y/n): ==";
     cin >> again;
+    if (cin.fail())
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
     if (again == 'y' || again == 'Y')
     {
         keppbuying = true;
@@ -115,18 +124,6 @@ int main()
     {
         keppbuying = false;
     }
-    cin >> uesr_input;
-    if (cin.fail())
-    {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
- 
-return 0;
+
+    return 0;
 }
-// do
-// {
-// } while (uesr_input == 'Y' || uesr_input == 'Y');
-// {
-//     cout << "Do you want to buy something else? (y/n): " << endl;
-// }
