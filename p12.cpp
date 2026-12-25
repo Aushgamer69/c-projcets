@@ -14,26 +14,26 @@ private:
     int stock;
 
 public:
-    item(string name, double price, int stock);
+    item(const string& name, double price, int stock);
     ~item();
-    void displayitem();
+    void displayItem();
     void reduceStock();
-    double getinprice();
+    double getPrice();
     int getStock() { return stock; }
 };
 
-item::item(string itemname, double itemprice, int itemstock)
+item::item(const string& itemName, double itemPrice, int itemStock)
 {
-    name = itemname;
-    price = itemprice;
-    stock = itemstock;
+    name = itemName;
+    price = itemPrice;
+    stock = itemStock;
 }
 
 item::~item()
 {
 }
 
-double item::getinprice()
+double item::getPrice()
 {
     return price;
 }
@@ -43,25 +43,24 @@ void item::reduceStock()
     if (stock > 0)
     {
         stock--;
-        cout << " Available STOCK for this item" << endl;
+        cout << "Available stock for this item." << endl;
     }
     else
     {
-        cout << "no stock for this item" << endl;
+        cout << "No stock for this item." << endl;
     }
 }
 
-void item::displayitem()
+void item::displayItem()
 {
     cout << name << "." << price << "." << stock << endl;
 }
 
 int main()
 {
-
-    bool keppbuying = true;
+    bool keepBuying = true;
     char again;
-    int uesr_input;
+    int userInput;
 
     double money;
     vector<item> stocks;
@@ -72,58 +71,58 @@ int main()
     stocks.push_back(item("Dairy Milk", 25, 1));
     stocks.push_back(item("KitKat", 30, 6));
 
-    while (keppbuying == true)
+    while (keepBuying)
     {
-        for (int i = 0; i < stocks.size(); i++)
+        for (size_t i = 0; i < stocks.size(); i++)
         {
             cout << i + 1 << ". " << endl;
-            stocks[i].displayitem();
+            stocks[i].displayItem();
         }
-        return 0;
-    }
 
-    cout << " ==select item== " << endl;
-    cin >> uesr_input;
-    if (cin.fail())
-    {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-
-    int index = uesr_input - 1;
-    if (index >= 0 && index < stocks.size() && stocks[index].getStock() > 0)
-    {
-        cout << " ==Enter the amout==  " << endl;
-        cin >> money;
-        if (money >= stocks[index].getinprice())
+        cout << "== Select item == " << endl;
+        cin >> userInput;
+        if (cin.fail())
         {
-            stocks[index].reduceStock();
-            cout << "\n change returend: " << money - stocks[index].getinprice() << endl;
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout<<" ==invalid input please select from 1 / 6 options== \n";
+        }
+
+        int index = userInput - 1;
+        if (index >= 0 && static_cast<size_t>(index) < stocks.size() &&
+            stocks[index].getStock() > 0)
+        {
+            cout << "== Enter the amount == " << endl;
+            cin >> money;
+            if (cin.fail())
+            {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "Invalid amount." << endl;
+            }
+            else if (money >= stocks[index].getPrice())
+            {
+                stocks[index].reduceStock();
+                cout << "\nChange returned: " << money - stocks[index].getPrice() << endl;
+            }
+            else
+            {
+                cout << "Insufficient money." << endl;
+            }
         }
         else
         {
-            cout << "insufficient money" << endl;
+            cout<<" ==invalid input please select from 1 / 6 options== \n";
         }
-    }
-    else
-    {
-        cout << "invalid item selection or out of stock" << endl;
-    }
+        cout << "== Do you want to buy again (y/n)? == " << endl;
 
-    cin >> again;
-    if (cin.fail())
-    {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cin >> again;
+        if (cin.fail())
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        }
+        keepBuying = (again == 'y' || again == 'Y');
     }
-    if (again == 'y' || again == 'Y')
-    {
-        keppbuying = true;
-    }
-    else
-    {
-        keppbuying = false;
-    }
-
     return 0;
 }
